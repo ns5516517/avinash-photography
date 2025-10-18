@@ -1,7 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Lavishly_Yours,
+  Instrument_Serif,
+} from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "next-themes";
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -11,6 +19,22 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const lavish = Lavishly_Yours({
+  variable: "--font-lavish",
+  subsets: ["latin"],
+  weight: ["400"],
+  preload: true,
+  display: "auto",
+});
+
+const instrument = Instrument_Serif({
+  variable: "--font-instrument",
+  subsets: ["latin"],
+  weight: ["400"],
+  preload: true,
+  display: "auto",
 });
 
 export const metadata: Metadata = {
@@ -26,9 +50,30 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} ${lavish.variable} ${instrument.variable} antialiased`}
       >
-        <ThemeProvider enableSystem={true} attribute={'class'} defaultTheme="system">{children}</ThemeProvider>
+        <ThemeProvider
+          enableSystem={true}
+          attribute={"class"}
+          defaultTheme="system"
+        >
+          <SidebarProvider
+            style={
+              {
+                "--sidebar-width": "19rem",
+              } as React.CSSProperties
+            }
+          >
+            <AppSidebar />
+            <SidebarInset>
+              <ScrollArea>
+                <div className="flex flex-1 flex-col gap-4 p-7 h-screen">
+                  {children}
+                </div>
+              </ScrollArea>
+            </SidebarInset>
+          </SidebarProvider>
+        </ThemeProvider>
       </body>
     </html>
   );
