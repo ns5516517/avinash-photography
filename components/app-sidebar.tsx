@@ -1,6 +1,6 @@
 "use client";
 import * as React from "react";
-import { Compass, GalleryVerticalEnd, Images, Mail } from "lucide-react";
+import { Compass, Images, Mail } from "lucide-react";
 
 import {
   Sidebar,
@@ -10,9 +10,6 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
 } from "@/components/ui/sidebar";
 import Link from "next/link";
 import { usePathname } from "next/navigation";

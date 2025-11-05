@@ -57,22 +57,7 @@ export default function RootLayout({
           attribute={"class"}
           defaultTheme="system"
         >
-          <SidebarProvider
-            style={
-              {
-                "--sidebar-width": "19rem",
-              } as React.CSSProperties
-            }
-          >
-            <AppSidebar />
-            <SidebarInset>
-              <ScrollArea>
-                <div className="flex flex-1 flex-col gap-4 p-7 h-screen">
-                  {children}
-                </div>
-              </ScrollArea>
-            </SidebarInset>
-          </SidebarProvider>
+          {children}
         </ThemeProvider>
       </body>
     </html>

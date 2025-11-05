@@ -1,0 +1,77 @@
+"use client";
+import * as React from "react";
+import { Compass, Images, Mail } from "lucide-react";
+
+import {
+  Sidebar,
+  SidebarContent,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+} from "@/components/ui/sidebar";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { ScrollArea } from "./ui/scroll-area";
+
+// This is sample data.
+const data = {
+  navMain: [
+    {
+      title: "Dashboard",
+      url: "/admin/dashboard",
+      icon: Compass,
+    },
+    {
+      title: "Gallery",
+      url: "/admin/gallery",
+      icon: Mail,
+    },
+    {
+      title: "Settings",
+      url: "/admin/settings",
+      icon: Images,
+    },
+  ],
+};
+
+export function AdminSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const pathName = usePathname();
+  return (
+    <Sidebar  {...props} variant="inset">
+      <SidebarHeader className="p-5">
+        <Link href="/">
+          <span className="text-5xl grid place-items-center font-lavish text-center">
+            Avinash Photography
+          </span>
+        </Link>
+      </SidebarHeader>
+      <ScrollArea className="h-[calc(100%_-_136px)]">
+        <SidebarContent>
+          <SidebarGroup className="p-5">
+            <SidebarMenu className="gap-2">
+              {data.navMain.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton asChild className="hover:bg-transparent active:bg-transparent">
+                    <Link
+                      href={item.url}
+                      className={`font-medium transition-all py-2 h-auto border  ${
+                        pathName === item.url
+                          ? " border-background text-foreground "
+                          : " text-muted-foreground border-transparent"
+                      } `}
+                    >
+                      {item.icon && <item.icon />}
+                      {item.title}
+                    </Link>
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </SidebarGroup>
+        </SidebarContent>
+      </ScrollArea>
+    </Sidebar>
+  );
+}

@@ -32,7 +32,10 @@ const Banner = () => {
                 variant={"link"}
                 className=" rounded-full hover:no-underline h-auto p-0"
               >
-                <Link href={"/gallery"} className=" py-1.5 px-3 border-sidebar-accent border">
+                <Link
+                  href={"/gallery"}
+                  className=" py-1.5 px-3 border-sidebar-accent border"
+                >
                   View Gallery
                 </Link>
               </Button>
@@ -43,7 +46,10 @@ const Banner = () => {
                 variant={"link"}
                 className=" rounded-full hover:no-underline h-auto p-0 text-background"
               >
-                <Link href={"/contact-us"} className=" py-1.5 px-3 bg-foreground">
+                <Link
+                  href={"/contact-us"}
+                  className=" py-1.5 px-3 bg-foreground"
+                >
                   Get in Touch
                 </Link>
               </Button>
