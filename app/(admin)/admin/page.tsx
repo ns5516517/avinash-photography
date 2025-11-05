@@ -1,8 +1,7 @@
-
 export default function Page() {
-  return (
-   <>
-   Hello Admin
-   </>
-  )
+	return (
+		<>
+			<h1>dalfv</h1>
+		</>
+	);
 }
